@@ -58,6 +58,7 @@ class PersonioRecruitingApi
     {
         $file = new DataPart(fopen($filepath, 'r'), basename($filepath), $this->mimeTypes->guessMimeType($filepath));
         $formData = new FormDataPart(['file' => $file]);
+
         $options = [
             'body' => $formData->bodyToString(),
             'headers' => $formData->getPreparedHeaders()->toArray(),

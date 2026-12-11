@@ -15,6 +15,7 @@ $GLOBALS['TL_LANG']['CTE'][PersonioJobsController::TYPE] = ['Personio jobs', 'Sh
 $GLOBALS['TL_LANG']['CTE'][PersonioJobController::TYPE] = ['Personio job', 'Shows the details of a job from Personio.'];
 $GLOBALS['TL_LANG']['CTE'][PersonioJobApplicationController::TYPE] = ['Personio job application', 'Shows a form for applying to a job from Personio.'];
 $GLOBALS['TL_LANG']['PTY'][PersonioJobPageController::TYPE] = ['Personio job', 'Detail page type for Personio jobs.'];
+
 $GLOBALS['TL_LANG']['MSC']['personioFields'] = [
     'first_name' => 'First name',
     'last_name' => 'Last name',
@@ -33,6 +34,7 @@ $GLOBALS['TL_LANG']['MSC']['personioFields'] = [
     'available_from' => 'Available from',
     'salary_expectations' => 'Salary expectations',
 ];
+
 $GLOBALS['TL_LANG']['MSC']['personioGenderOptions'] = [
     'male' => 'Male',
     'female' => 'Female',

@@ -54,9 +54,9 @@
         "contao-manager-plugin": "InspiredMinds\\ContaoPersonio\\ContaoManager\\Plugin"
     },
     "require-dev": {
-        "contao/easy-coding-standard": "^6.0",
-        "contao/rector": "^1.0",
-        "shipmonk/composer-dependency-analyser": "^1.8"
+        "contao/easy-coding-standard": "*",
+        "contao/rector": "*",
+        "shipmonk/composer-dependency-analyser": "*"
     },
     "config": {
         "allow-plugins": {

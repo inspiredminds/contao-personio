@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+/*
+ * (c) INSPIRED MINDS
+ */
+
 namespace InspiredMinds\ContaoPersonio\Serializer;
 
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;

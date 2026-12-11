@@ -24,6 +24,7 @@ class Job
         #[Context([EmptyArrayDenormalizer::class => JobDescriptions::class])]
         #[SerializedName('jobDescriptions')]
         public JobDescriptions|null $jobDescriptions,
+        public string|null $jobDescriptionCombined,
         public string $employmentType,
         public string $seniority,
         public string $schedule,

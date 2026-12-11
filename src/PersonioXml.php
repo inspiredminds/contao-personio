@@ -69,6 +69,7 @@ class PersonioXml
                         }
 
                         $job->jobDescriptions = $fallbackJob->jobDescriptions;
+                        $job->jobDescriptionCombined = $fallbackJob->jobDescriptionCombined;
 
                         break 2;
                     }
