@@ -14,17 +14,21 @@ $GLOBALS['TL_LANG']['tl_content']['personio_applicationFields'] = ['Job applicat
 $GLOBALS['TL_LANG']['tl_content']['personio_listFilter'] = ['Filter', 'Filter the job list by specific field values.'];
 $GLOBALS['TL_LANG']['tl_content']['personio_listFilter_field'] = ['Field', 'Field name of the job property.'];
 $GLOBALS['TL_LANG']['tl_content']['personio_listFilter_operator'] = ['Operator', 'The comparison operator for this filter.'];
+
 $GLOBALS['TL_LANG']['tl_content']['personio_listFilter_operators'] = [
     'is' => 'equal to',
     'is-not' => 'not equal to',
     'contains' => 'contains',
     'contains-not' => 'does not contain',
 ];
+
 $GLOBALS['TL_LANG']['tl_content']['personio_listFilter_value'] = ['Value', 'Value to filter by.'];
+
 $GLOBALS['TL_LANG']['tl_content']['personio_sortDirs'] = [
     'asc' => 'Ascending',
     'desc' => 'Descending',
 ];
+
 $GLOBALS['TL_LANG']['tl_content']['personio_sortField'] = ['Sort field', 'Optional field by which the jobs should be sorted.'];
 $GLOBALS['TL_LANG']['tl_content']['personio_sortDir'] = ['Sort direction', 'The sorting direction (ascending or descending).'];
 $GLOBALS['TL_LANG']['tl_content']['redirect_legend'] = 'Redirect settings';

@@ -32,6 +32,7 @@ class PersonioApplicationHandler
                 $application[$key] = $value;
             } else {
                 $application['attributes'] ??= [];
+
                 $application['attributes'][] = [
                     'id' => $key,
                     'value' => $value,
@@ -46,6 +47,7 @@ class PersonioApplicationHandler
                 $this->filesystem->remove($filepath);
 
                 $application['files'] ??= [];
+
                 $application['files'][] = [
                     'uuid' => $file['uuid'],
                     'original_filename' => $file['original_filename'],

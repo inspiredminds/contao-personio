@@ -43,6 +43,7 @@ class ProcessFormDataListener
 
         $submittedData['job_position_id'] = (int) $job->id;
         $submittedData['application_date'] = (new \DateTimeImmutable())->format('Y-m-d');
+
         $applicationFiles = [];
 
         foreach ($this->fileUploadNormalizer->normalize($files) as $field => $uploads) {

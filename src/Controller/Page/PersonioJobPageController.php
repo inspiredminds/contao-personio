@@ -13,6 +13,7 @@ use Contao\CoreBundle\Exception\PageNotFoundException;
 use Contao\CoreBundle\Routing\ResponseContext\CoreResponseContextFactory;
 use Contao\CoreBundle\Routing\ResponseContext\HtmlHeadBag\HtmlHeadBag;
 use Contao\CoreBundle\Slug\Slug;
+use Contao\CoreBundle\String\HtmlDecoder;
 use Contao\CoreBundle\Util\LocaleUtil;
 use Contao\FrontendIndex;
 use Contao\Input;
@@ -32,24 +33,25 @@ class PersonioJobPageController
         private readonly PersonioXml $personioApi,
         private readonly CoreResponseContextFactory $coreResponseContextFactory,
         private readonly Slug $slug,
+        private readonly HtmlDecoder $htmlDecoder,
     ) {
     }
 
-    public function __invoke(Request $request, PageModel $pageModel): Response
+    public function __invoke(Request $request, PageModel $page): Response
     {
         if (!$autoItem = Input::get('auto_item')) {
             throw new PageNotFoundException();
         }
 
-        $language = LocaleUtil::getPrimaryLanguage($pageModel->personio_languageOverride ?: $request->getLocale());
-        $fallbacks = StringUtil::deserialize($pageModel->personio_languageFallbacks, true);
+        $language = LocaleUtil::getPrimaryLanguage($page->personio_languageOverride ?: $request->getLocale());
+        $fallbacks = StringUtil::deserialize($page->personio_languageFallbacks, true);
         $jobs = $this->personioApi->getJobs($language, $fallbacks)->jobs;
         $slugParts = explode('-', $autoItem);
         $jobId = end($slugParts);
 
         foreach ($jobs as $job) {
             /** @var Job $job */
-            if ($this->slug->generate($job->name.' '.$job->id, $pageModel->id) === $autoItem) {
+            if ($this->slug->generate($job->name.' '.$job->id, $page->id) === $autoItem) {
                 $request->attributes->set('_content', $job);
 
                 break;
@@ -63,12 +65,19 @@ class PersonioJobPageController
         }
 
         if (($job = $request->attributes->get('_content')) instanceof Job) {
-            $responseContext = $this->coreResponseContextFactory->createContaoWebpageResponseContext($pageModel);
-            $responseContext->get(HtmlHeadBag::class)
-                ->setTitle($job->name)
-            ;
+            /** @var Job $job */
+            $responseContext = $this->coreResponseContextFactory->createContaoWebpageResponseContext($page);
 
-            return (new FrontendIndex())->renderPage($pageModel);
+            $htmlHeadBag = $responseContext->get(HtmlHeadBag::class);
+            $htmlHeadBag->setTitle($job->name);
+
+            if ($page->personio_useJobDescriptionForMeta && ($description = ($job->getDescriptions()[0] ?? null))) {
+                $description = $this->htmlDecoder->htmlToPlainText($description->value, true);
+
+                $htmlHeadBag->setMetaDescription(StringUtil::substr($description, $page->personio_metaJobDescriptionLength));
+            }
+
+            return (new FrontendIndex())->renderPage($page);
         }
 
         throw new PageNotFoundException();

@@ -20,3 +20,5 @@
     <?php endif; ?>
   </div>
 <?php $this->endblock(); ?>
+
+<?php $this->addSchemaOrg($this->schemaOrg); ?>

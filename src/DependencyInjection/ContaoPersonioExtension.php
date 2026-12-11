@@ -47,7 +47,6 @@ class ContaoPersonioExtension extends Extension
                 ->setArguments([['base_uri' => $xmlFeed]])
                 ->addTag('http_client.client')
             ;
-
             $container
                 ->getDefinition(PersonioXml::class)
                 ->setArgument('$personioXmlClient', new Reference('contao_personio.personio_xml_client'))
@@ -85,7 +84,6 @@ class ContaoPersonioExtension extends Extension
                 ->setArguments([$options])
                 ->addTag('http_client.client')
             ;
-
             $container
                 ->getDefinition(PersonioAuthenticatedApiClientFactory::class)
                 ->setArgument('$personioApiClient', new Reference('contao_personio.personio_api_client'))

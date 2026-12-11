@@ -15,7 +15,7 @@ class JobDescriptions
     public function __construct(
         /**
          * @var list<JobDescription>
-        */
+         */
         #[SerializedName('jobDescription')]
         public array $descriptions,
     ) {
